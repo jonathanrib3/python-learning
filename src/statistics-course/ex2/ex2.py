@@ -1,7 +1,9 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, log_loss
+from sklearn.metrics import accuracy_score, confusion_matrix
 from sklearn.ensemble import RandomForestClassifier
+import seaborn as sb
+import matplotlib.pyplot as plt
 
 # Carregando e limpando o dataset
 dataset = pd.read_csv('src/statistics-course/ex2/data/csv_result-ebay_confianca_completo.csv')
@@ -25,4 +27,6 @@ previsoes = modelo.predict(x_test)
 previsoes_probabilidade = modelo.predict_proba(x_test)
 # Calculando a taxa ou score de acurácia das previsões feitas com base nos rótulos de teste
 print(accuracy_score(previsoes, y_test))
-print(log_loss(y_test, previsoes_probabilidade))
+#print(log_loss(y_test, previsoes))
+sb.heatmap(confusion_matrix(previsoes, y_test), annot=True)
+plt.show()
